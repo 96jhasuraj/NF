@@ -58,6 +58,10 @@ def batch_cosine_similarity(a:torch.Tensor,b:torch.Tensor)->torch.Tensor:
     b_norm = normalize(b,dim=-1)
     return (a_norm*b_norm).sum(dim=-1)
 
+def check_if_part_of_someview(tensor:torch.Tensor)->bool:
+    return tensor.numel()!=len(tensor.storage())
+
+
 class Tensorstats:
     
     def __init__(self):
